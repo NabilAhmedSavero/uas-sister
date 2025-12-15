@@ -1,0 +1,49 @@
+services:
+  aggregator:
+    build: ./aggregator
+    depends_on:
+      - storage
+      - broker
+    environment:
+      - DB_URL=postgresql://user:pass@storage:5432/events_db
+      - BROKER_URL=redis://broker:6379
+    ports:
+      - "8080:8080"
+    networks:
+      - internal_net
+
+  publisher:
+    build: ./publisher
+    depends_on:
+      - aggregator
+    environment:
+      - TARGET_URL=http://aggregator:8080/publish
+    networks:
+      - internal_net
+
+  broker:
+    image: redis:7-alpine
+    networks:
+      - internal_net
+
+  storage:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: pass
+      POSTGRES_DB: events_db
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    networks:
+      - internal_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d events_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+networks:
+  internal_net:
+
+volumes:
+  pg_data:
