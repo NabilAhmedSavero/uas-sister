@@ -6,7 +6,7 @@
 
 **Mata Kuliah:** Sistem Terdistribusi
 
-**link video youtube:** [pending upload]
+**link video youtube:** https://youtu.be/42GRHAMRUIs?si=V3CFJfyNPBsfcGqn
 
 ---
 

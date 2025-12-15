@@ -8,7 +8,7 @@ Repositori ini berisi implementasi sistem **Distributed Log Aggregator** dengan 
 ---
 
 ## 📺 Video Demo
-**[PASTE LINK YOUTUBE VIDEO DEMO KAMU DI SINI]**
+**https://youtu.be/42GRHAMRUIs?si=V3CFJfyNPBsfcGqn**
 
 *(Video mencakup: Demo Arsitektur, Build Docker, Test Idempotency, Uji Race Condition, dan Persistensi Data)*
 
